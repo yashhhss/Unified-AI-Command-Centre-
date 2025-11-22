@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+httpx
+asyncpg
+databases
+sqlalchemy
+pydantic
+redis
+python-dotenv
+langdetect
+nltk
+aioredis

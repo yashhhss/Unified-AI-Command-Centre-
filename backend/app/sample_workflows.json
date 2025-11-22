@@ -1,0 +1,31 @@
+[
+  {
+    "id": "wf-onboarding",
+    "name": "Onboarding Flow",
+    "trigger_type": "event",
+    "steps": [
+      {
+        "type": "send",
+        "template_id": "t-welcome-en"
+      },
+      {
+        "type": "wait_for_reply",
+        "timeout_hours": 48
+      },
+      {
+        "type": "evaluate_reply",
+        "on_yes": {
+          "next_step": "complete"
+        },
+        "on_no": {
+          "template_id": "t-salary-reminder-hi",
+          "next_step": "retry"
+        }
+      }
+    ],
+    "retry_policy": {
+      "max_retries": 2,
+      "backoff_hours": 24
+    }
+  }
+]
